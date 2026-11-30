@@ -1,0 +1,22 @@
+name: Merge queue test
+
+# Merge queue test only (ocaml-merge-queue/ocaml): a GitHub Actions check
+# that runs in seconds, with the same marker files as the Jenkins job
+# (see tools/ci/inria/main).
+
+on:
+  pull_request:
+  merge_group:
+
+permissions: {}
+
+jobs:
+  mq-test:
+    name: mq-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run the short test script
+        run: sh tools/ci/inria/main
