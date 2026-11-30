@@ -11,6 +11,7 @@ on:
       - '5.**'
       - 'trunk'
   pull_request:
+  merge_group:
 
 env:
   # Fully print commands executed by Make

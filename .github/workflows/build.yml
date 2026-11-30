@@ -7,6 +7,7 @@ on:
       - '5.**'
       - 'trunk'
   pull_request:
+  merge_group:
 
 # Restrict the GITHUB_TOKEN
 permissions: {}

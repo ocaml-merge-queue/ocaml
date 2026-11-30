@@ -7,6 +7,7 @@ on:
       - 'trunk'
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
+  merge_group:
 
 # Restrict the CAMLCI_GITHUB_TOKEN
 permissions: {}
