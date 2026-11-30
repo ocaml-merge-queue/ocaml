@@ -68,9 +68,9 @@ jobs:
           CAMLCI_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           CAMLCI_PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
           CAMLCI_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          CAMLCI_EVENT_REF: ${{ github.event.ref }}
-          CAMLCI_EVENT_BEFORE: ${{ github.event.before }}
-          CAMLCI_EVENT_AFTER: ${{ github.event.after }}
+          CAMLCI_EVENT_REF: ${{ github.event.ref || github.event.merge_group.head_ref }}
+          CAMLCI_EVENT_BEFORE: ${{ github.event.before || github.event.merge_group.base_sha }}
+          CAMLCI_EVENT_AFTER: ${{ github.event.after || github.event.merge_group.head_sha }}
           CAMLCI_REPO_FULL_NAME: ${{ github.event.repository.full_name }}
       - name: Configure tree
         run: |
