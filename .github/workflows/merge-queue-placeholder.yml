@@ -1,0 +1,27 @@
+name: Merge queue placeholder
+
+# Merge queue test only (ocaml-merge-queue/ocaml). The Jenkins status
+# jenkins/merge-queue-test is required by the merge queue, and GitHub also
+# requires it on the pull request before the pull request can be queued.
+# Jenkins only builds the merge queue branches, so this workflow reports the
+# status as successful on pull requests; the real check is done in the queue.
+
+on:
+  pull_request:
+
+permissions:
+  statuses: write
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report jenkins/merge-queue-test on the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: >-
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA"
+          -f state=success
+          -f context=jenkins/merge-queue-test
+          -f description='Checked in the merge queue only'
